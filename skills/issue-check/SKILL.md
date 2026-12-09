@@ -137,7 +137,7 @@ First release containing a fix: `git -C $WT tag --contains <merge sha> | sort -V
 
 Write the GitHub comment to `OUT/<repo>-<N>/comment.md`: 2 to 4 friendly sentences. Name the PR and the release, include the repro snippet when there is one, and for a close, invite the reporter to reopen if they still see the problem on the latest version. For "can't tell", ask them to retry on the latest release with the snippet.
 
-**One issue:** print the verdict and the comment in the reply.
+**One issue:** print the verdict in the reply, then the comment inside a fenced ```markdown code block holding the exact text of `comment.md`, so the user can copy it straight into GitHub (rendered quote blocks lose the markdown source).
 
 **Batch:** write `OUT/summary-<date>.md` with one row per issue (issue link, title, category, verdict, one-line evidence, action), sorted by action with "close" first, and print the table in the reply along with the skipped issues and the path of each `comment.md`.
 
