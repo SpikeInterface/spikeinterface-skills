@@ -32,7 +32,7 @@ If nothing matches, add it with `git -C $REPO_DIR remote add upstream https://gi
 ## Inputs
 
 - **One issue:** a number or URL. The repo comes from the URL, otherwise `spikeinterface`.
-- **Batch:** a "before" date and a number of issues `N` (default 5), optionally a repo.
+- **Batch:** a "before" date and a number of issues `N` (default 5), optionally a repo. Only issues labeled `bug` are inspected, unless the user names specific issues or asks for other labels.
 
 ## 0. Fresh main worktree (once per run)
 
@@ -50,11 +50,11 @@ Run code against main with `cd OUT/<repo>-<N> && PYTHONPATH=$WT/src python repro
 ## 1. Pick the issues (batch only)
 
 ```bash
-gh issue list -R SpikeInterface/<repo> --state open --search "created:<DATE sort:created-desc" \
+gh issue list -R SpikeInterface/<repo> --state open --label bug --search "created:<DATE sort:created-desc" \
   --limit $((2*N)) --json number,title,createdAt,labels
 ```
 
-Go newest first from the date backwards, and take the first `N`. Skip only meta issues (roadmaps, TODO lists, release planning, tracking issues) and list what you skipped. Don't skip on the `question` label: many of those are bug reports ("quality metrics seem off").
+Go newest first from the date backwards, and take the first `N`. Skip only meta issues (roadmaps, TODO lists, release planning, tracking issues) and list what you skipped. The `bug` label filter is deliberate: unlabeled or `question` issues are not triaged in a batch (a single issue the user names is always checked, whatever its label). Drop `--label bug` only if the user asks for other issues.
 
 Do step 0 once, then spawn one general-purpose subagent per issue, in parallel (at most ~5 at a time). Give each the issue, the repo, `WT`, `REPO_DIR`, its `OUT/<repo>-<N>/` folder and the path of this file, and tell it to follow steps 2 to 5, write `verdict.md` and `comment.md`, return the verdict line, and not post anything to GitHub. The subagents share the worktree read-only; creating old-tag worktrees is the only git write they do, so give each a distinct path (`OUT/wt_<repo>_<tag>`) and tell them to reuse it if it already exists.
 
