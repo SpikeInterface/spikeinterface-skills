@@ -135,7 +135,7 @@ Write `OUT/<repo>-<N>/verdict.md`:
 
 First release containing a fix: `git -C $WT tag --contains <merge sha> | sort -V | head -1`; if none, it's "on main, in the next release".
 
-Write the GitHub comment to `OUT/<repo>-<N>/comment.md`: 2 to 4 friendly sentences. Name the PR and the release, include the repro snippet when there is one, and for a close, invite the reporter to reopen if they still see the problem on the latest version. For "can't tell", ask them to retry on the latest release with the snippet.
+Write the GitHub comment to `OUT/<repo>-<N>/comment.md`: 2 to 4 friendly sentences. Name the PR and the release, include the repro snippet when there is one, and for a close, invite the reporter to reopen if they still see the problem on the latest version. For "can't tell", ask them to retry on the latest release with the snippet. End the comment with a separate last line, `_Checked with the spikeinterface-skills `issue-check` skill (model: <your exact model name>)._`, filling in the model you are actually running as (from your system prompt), so readers know the check was AI-assisted and by which model.
 
 **One issue:** print the verdict in the reply, then the comment inside a fenced ```markdown code block holding the exact text of `comment.md`, so the user can copy it straight into GitHub (rendered quote blocks lose the markdown source).
 
