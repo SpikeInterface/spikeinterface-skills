@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "spikeinterface-skills",
+  "description": "Agent skills for maintaining the SpikeInterface ecosystem.",
+  "owner": {
+    "name": "SpikeInterface",
+    "url": "https://github.com/SpikeInterface"
+  },
+  "plugins": [
+    {
+      "name": "spikeinterface",
+      "source": "./",
+      "description": "Check whether open issues still reproduce on main, and A/B-test pull requests against main for speed, memory and identical results."
+    }
+  ]
+}

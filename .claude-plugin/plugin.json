@@ -1,0 +1,11 @@
+{
+  "name": "spikeinterface",
+  "version": "0.1.0",
+  "description": "Check whether open issues still reproduce on main, and A/B-test pull requests against main for speed, memory and identical results.",
+  "author": {
+    "name": "SpikeInterface",
+    "url": "https://github.com/SpikeInterface"
+  },
+  "repository": "https://github.com/SpikeInterface/spikeinterface-skills",
+  "license": "MIT"
+}
