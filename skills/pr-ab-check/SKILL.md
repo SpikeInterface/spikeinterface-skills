@@ -5,7 +5,7 @@ description: A/B check of any SpikeInterface pull request that claims a performa
 
 # SpikeInterface PR A/B check
 
-`SKILL` below means this skill's base directory, which holds the scripts. Run python in the environment that has spikeinterface installed: if `SI_VENV` is set, prefix commands with `source $SI_VENV/bin/activate &&`. `ab.py` and `scope.py` find the spikeinterface clone at `$SI_REPOS_PATH/spikeinterface` (or `--repo`); if neither is set, ask the user where their clone is. `OUT` means `${SI_WORK_PATH:-$SI_REPOS_PATH/sandbox}/ab-reports/prN`: it's persistent, unlike the session scratchpad, so reports and comments survive the session. The worktrees inside it (`OUT/wt_*`) are removed at the end.
+`SKILL` below means this skill's base directory, which holds the scripts. Run python in the environment that has spikeinterface installed: if `SI_VENV` is set, prefix commands with `source $SI_VENV/bin/activate &&`. `ab.py` and `scope.py` find the spikeinterface clone at `$SI_REPOS_PATH/spikeinterface` (or `--repo`); if neither is set, ask the user where their clone is. `OUT` means `${SI_WORK_PATH:-$SI_REPOS_PATH/skills-report}/ab-reports/prN`: it's persistent, unlike the session scratchpad, so reports and comments survive the session. The worktrees inside it (`OUT/wt_*`) are removed at the end.
 
 Data comes from the `AB_*` environment variables (see **Datasets**). If `AB_DATA_NOTES` is set, read that file before picking data: it describes the user's local datasets.
 

@@ -9,7 +9,7 @@ The goal is a verdict on each issue that a maintainer can act on (close, ping th
 
 Paths used below:
 - `ROOT=$SI_REPOS_PATH`: the folder holding the user's clones of SpikeInterface repos. If it's unset, ask the user where their clones are.
-- `OUT=${SI_WORK_PATH:-$SI_REPOS_PATH/sandbox}/issue-checks`: persistent, one folder per issue, `OUT/<repo>-<N>/`.
+- `OUT=${SI_WORK_PATH:-$SI_REPOS_PATH/skills-report}/issue-checks`: persistent, one folder per issue, `OUT/<repo>-<N>/`.
 - Python: if `SI_VENV` is set, run python with `source $SI_VENV/bin/activate &&` in the same command; otherwise use the active environment.
 
 `REPO_DIR=$ROOT/<repo>`. If that clone doesn't exist, clone it there (`gh repo clone SpikeInterface/<repo> $ROOT/<repo>`) and say so. `<remote>` is the remote pointing at SpikeInterface (`upstream` in a fork, often `origin` in a plain clone):

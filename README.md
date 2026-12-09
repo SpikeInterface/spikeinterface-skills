@@ -43,7 +43,7 @@ The skills read environment variables. Set them in your shell rc (before startin
 | variable | used by | meaning | default |
 |---|---|---|---|
 | `SI_REPOS_PATH` | both | folder holding your clones of SpikeInterface repos | none: the skills ask |
-| `SI_WORK_PATH` | both | persistent outputs: `issue-checks/`, `ab-reports/` | `$SI_REPOS_PATH/sandbox` |
+| `SI_WORK_PATH` | both | persistent outputs: `issue-checks/`, `ab-reports/` | `$SI_REPOS_PATH/skills-report` |
 | `SI_VENV` | both | virtualenv to activate before running python | the active environment |
 | `AB_CACHE` | pr-ab-check | binary caches of benchmark data | `~/.cache/spikeinterface-ab` |
 | `AB_NP1` | pr-ab-check | SpikeGLX folder of a Neuropixels 1.0 recording, for preprocessing, peak and IO PRs | synthetic NP1-like recording |
@@ -95,7 +95,7 @@ python skills/pr-ab-check/cases/cache_analyzers.py ['**/analyzer*.zarr']
 
 ## Outputs
 
-Everything goes under `SI_WORK_PATH` (default `$SI_REPOS_PATH/sandbox`):
+Everything goes under `SI_WORK_PATH` (default `$SI_REPOS_PATH/skills-report`):
 
 - `issue-checks/<repo>-<N>/`: `verdict.md` (verdict, evidence, recommended action), `comment.md` (draft GitHub comment), and `repro.py` with its output on `main` and on the reported version. A batch also writes `issue-checks/summary-<date>.md`. The `wt_<repo>_main` worktree is kept and refreshed on every run; `wt_<repo>_<tag>` worktrees of old releases can be removed.
 - `ab-reports/pr<N>/`: `case.py`, `report.md` (full results and per-array diff), `pr_comment.md` (draft comment). The `wt_base` / `wt_pr` worktrees are removed at the end.
