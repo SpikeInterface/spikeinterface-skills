@@ -10,7 +10,7 @@
     {
       "name": "spikeinterface",
       "source": "./",
-      "description": "Check whether open issues still reproduce on main, and A/B-test pull requests against main for speed, memory and identical results."
+      "description": "Check whether open issues still reproduce on main, fix issues with a regression test and a drafted PR, and A/B-test pull requests against main for speed, memory and identical results."
     }
   ]
 }

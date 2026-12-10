@@ -5,9 +5,10 @@ Agent skills for maintaining the [SpikeInterface](https://github.com/SpikeInterf
 | skill | what it does | ask for example |
 |---|---|---|
 | [`issue-check`](skills/issue-check/SKILL.md) | Checks whether open issues still apply to current `main`: reads the thread and linked PRs, reviews the code on a fresh `main` worktree, writes and runs a minimal repro when needed, and gives a verdict with a draft GitHub comment. Works on one issue, or on N issues created before a date. | "is spikeinterface#3964 still a bug?", "triage 10 open issues created before 2025-06-01", "can we close probeinterface#250?" |
+| [`fix-issue`](skills/fix-issue/SKILL.md) | Fixes an issue: reads the thread, reproduces it on `main`, and proposes a short diagnosis and plan. After you accept the plan, it creates a `fix-<N>-<slug>` branch in a separate worktree, adds a regression test, implements the fix, runs the tests, and drafts the PR description. You commit, push and open the PR. | "fix spikeinterface#3964", "work on probeinterface#250 and draft a PR" |
 | [`pr-ab-check`](skills/pr-ab-check/SKILL.md) | A/B-tests a pull request against its base on `main`: finds what the PR touches, writes a benchmark case from a template, checks with coverage that the case runs the changed lines, runs both sides in git worktrees, and drafts a PR comment with a performance table and output equivalence. | "is PR #4810 really faster?", "check PR #4904 gives the same results as main", "benchmark PR #4871" |
 
-Describe what you want and Claude picks the skill, or call one directly: `/spikeinterface:issue-check 3964`, `/spikeinterface:pr-ab-check 4810`.
+Describe what you want and Claude picks the skill, or call one directly: `/spikeinterface:issue-check 3964`, `/spikeinterface:fix-issue 3964`, `/spikeinterface:pr-ab-check 4810`.
 
 ## Requirements
 
@@ -42,9 +43,9 @@ The skills read environment variables. Set them in your shell rc (before startin
 
 | variable | used by | meaning | default |
 |---|---|---|---|
-| `SI_REPOS_PATH` | both | folder holding your clones of SpikeInterface repos | none: the skills ask |
-| `SI_WORK_PATH` | both | persistent outputs: `issue-checks/`, `ab-reports/` | `$SI_REPOS_PATH/skills-report` |
-| `SI_VENV` | both | virtualenv to activate before running python | the active environment |
+| `SI_REPOS_PATH` | all | folder holding your clones of SpikeInterface repos | none: the skills ask |
+| `SI_WORK_PATH` | all | persistent outputs: `issue-checks/`, `fixes/`, `ab-reports/` | `$SI_REPOS_PATH/skills-report` |
+| `SI_VENV` | all | virtualenv to activate before running python | the active environment |
 | `AB_CACHE` | pr-ab-check | binary caches of benchmark data | `~/.cache/spikeinterface-ab` |
 | `AB_NP1` | pr-ab-check | SpikeGLX folder of a Neuropixels 1.0 recording, for preprocessing, peak and IO PRs | synthetic NP1-like recording |
 | `AB_ANALYZER` | pr-ab-check | SortingAnalyzer for extension and analyzer-method PRs | synthetic analyzer |
@@ -98,12 +99,13 @@ python skills/pr-ab-check/cases/cache_analyzers.py ['**/analyzer*.zarr']
 Everything goes under `SI_WORK_PATH` (default `$SI_REPOS_PATH/skills-report`):
 
 - `issue-checks/<repo>-<N>/`: `verdict.md` (verdict, evidence, recommended action), `comment.md` (draft GitHub comment), and `repro.py` with its output on `main` and on the reported version. A batch also writes `issue-checks/summary-<date>.md`. The `wt_<repo>_main` worktree is kept and refreshed on every run; `wt_<repo>_<tag>` worktrees of old releases can be removed.
+- `fixes/<repo>-<N>/`: `plan.md` (diagnosis and plan), `repro.py`, `pr.md` (draft PR title and description), and the worktree `wt/` on the `fix-<N>-<slug>` branch, kept until you remove it.
 - `ab-reports/pr<N>/`: `case.py`, `report.md` (full results and per-array diff), `pr_comment.md` (draft comment). The `wt_base` / `wt_pr` worktrees are removed at the end.
 
 ## What the skills do and don't do
 
 - **GitHub is read-only until you approve.** Issue comments, closing, labels and PR comments are drafted to files and posted only after you approve that specific text and action.
-- **No commits or pushes.** In your clones the skills only `git fetch` and add worktrees. If needed they also add an `upstream` remote or clone a missing repo, and they tell you when they do.
+- **No commits or pushes.** In your clones the skills only `git fetch` and add worktrees (`fix-issue` creates its `fix-*` branch inside its own worktree, and edits code only there, after you accept its plan). If needed they also add an `upstream` remote or clone a missing repo, and they tell you when they do.
 - **Python environment:** a missing package is installed and reported; upgrading an installed package needs your OK first.
 - **Disk:** `pr-ab-check` caches recordings in `AB_CACHE`, and refuses to cache when that would leave less than 20 GB free.
 
