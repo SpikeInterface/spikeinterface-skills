@@ -1,7 +1,7 @@
 {
   "name": "spikeinterface",
-  "version": "0.1.0",
-  "description": "Check whether open issues still reproduce on main, and A/B-test pull requests against main for speed, memory and identical results.",
+  "version": "0.2.0",
+  "description": "Check whether open issues still reproduce on main, fix issues with a regression test and a drafted PR, and A/B-test pull requests against main for speed, memory and identical results.",
   "author": {
     "name": "SpikeInterface",
     "url": "https://github.com/SpikeInterface"
